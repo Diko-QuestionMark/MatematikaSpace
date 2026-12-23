@@ -1,5 +1,10 @@
 // Shared game constants, progress storage, and level scaling
 const TOTAL_CHAPTERS = 3;
+const CHAPTER_NAMES = {
+  1: 'Dasar',
+  2: 'Campuran',
+  3: 'Distributif'
+};
 const TOTAL_LEVELS = 20;
 const MAX_LIVES = 3;
 const OVERHEAT_DURATION = 2.0; // seconds

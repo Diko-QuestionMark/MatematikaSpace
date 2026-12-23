@@ -19,13 +19,10 @@
   const heartsContainer = document.getElementById('heartsContainer');
   const stagePill = document.getElementById('stagePill');
   const progressText = document.getElementById('progressText');
-  const muteBtn = document.getElementById('muteBtn');
   const pauseBtn = document.getElementById('pauseBtn');
   const pauseOverlay = document.getElementById('pauseOverlay');
   const resumeBtn = document.getElementById('resumeBtn');
   const pauseLevelsLink = document.getElementById('pauseLevelsLink');
-  const soundOnIcon = document.getElementById('soundOnIcon');
-  const soundOffIcon = document.getElementById('soundOffIcon');
 
   pauseLevelsLink.href = `levels.html?bab=${chapter}`;
 
@@ -724,14 +721,6 @@
     else if (e.key === '2') handleAnswer(1);
     else if (e.key === '3') handleAnswer(2);
     else if (e.key === '4') handleAnswer(3);
-  });
-
-  muteBtn.addEventListener('click', () => {
-    const nextMuted = !SoundFX.isMuted();
-    SoundFX.setMuted(nextMuted);
-    muteBtn.classList.toggle('muted', nextMuted);
-    soundOnIcon.style.display = nextMuted ? 'none' : 'block';
-    soundOffIcon.style.display = nextMuted ? 'block' : 'none';
   });
 
   window.addEventListener('resize', resizeCanvas);

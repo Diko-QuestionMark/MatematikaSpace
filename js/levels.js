@@ -11,8 +11,9 @@
   const titleEl = document.getElementById('levelChapterTitle');
   const gridEl = document.getElementById('levelGrid');
 
-  titleEl.textContent = `Bab ${chapter}`;
-  document.title = `Bab ${chapter} - Turret Aljabar`;
+  const chapterLabel = `Bab ${chapter}: ${CHAPTER_NAMES[chapter] || ''}`;
+  titleEl.textContent = chapterLabel;
+  document.title = `${chapterLabel} - Turret Aljabar`;
 
   for (let lv = 1; lv <= TOTAL_LEVELS; lv++) {
     const isUnlocked = lv <= chProg.unlocked;
