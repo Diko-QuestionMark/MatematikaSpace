@@ -244,6 +244,22 @@ canvas {
   color: var(--coral);
 }
 
+.q-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.q-char.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.q-char.space {
+  width: 0.42em;
+}
+
 /* 4 Answer Buttons in 1 Row */
 .answers-grid {
   display: grid;

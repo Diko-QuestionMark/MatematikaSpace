@@ -132,17 +132,33 @@
     });
 
     const fullText = state.question.text;
-    let idx = 0;
-    questionBox.textContent = '';
+    questionBox.innerHTML = '';
 
-    function typeNext() {
+    // Pre-render all characters invisibly so centered text never shifts
+    const spans = [];
+    for (let i = 0; i < fullText.length; i++) {
+      const ch = fullText[i];
+      const span = document.createElement('span');
+      if (ch === ' ') {
+        span.className = 'q-char space';
+        span.innerHTML = '&nbsp;';
+      } else {
+        span.className = 'q-char';
+        span.textContent = ch;
+      }
+      questionBox.appendChild(span);
+      spans.push({ span, ch });
+    }
+
+    let idx = 0;
+    function revealNext() {
       if (state.mode !== 'playing') return;
-      if (idx < fullText.length) {
-        const ch = fullText[idx];
-        questionBox.textContent += ch;
+      if (idx < spans.length) {
+        const { span, ch } = spans[idx];
+        span.classList.add('visible');
         idx++;
         const delay = ch === ' ' ? 80 : TYPE_CHAR_MS;
-        typeTimer = setTimeout(typeNext, delay);
+        typeTimer = setTimeout(revealNext, delay);
       } else {
         optionsRevealTimer = setTimeout(() => {
           if (state.mode !== 'playing') return;
@@ -153,7 +169,8 @@
       }
     }
 
-    typeNext();
+    // Wait one frame so initial opacity:0 state commits before transitioning
+    typeTimer = setTimeout(revealNext, 20);
   }
 
   function startCountdown() {
