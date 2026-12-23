@@ -1,10 +1,26 @@
 {
+  "id": "./",
   "name": "Turret Aljabar",
   "short_name": "Turret Aljabar",
+  "description": "Game latihan aljabar dengan turret futuristik.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#070b14",
   "theme_color": "#070b14",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

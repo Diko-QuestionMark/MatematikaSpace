@@ -28,5 +28,10 @@
 
   <script src="js/config.js"></script>
   <script src="js/levels.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
 </body>
 </html>

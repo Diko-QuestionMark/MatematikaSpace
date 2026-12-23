@@ -34,6 +34,12 @@
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
         </button>
+        <button class="mute-btn" id="pauseBtn" aria-label="Pause" title="Pause">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -72,6 +78,17 @@
       </div>
     </div>
 
+    <!-- PAUSE OVERLAY -->
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="modal-card">
+        <h2 class="end-title">Jeda</h2>
+        <div class="modal-actions">
+          <button class="action-btn primary" id="resumeBtn">Lanjut</button>
+          <a class="action-btn secondary" id="pauseLevelsLink" href="levels.html">Level</a>
+        </div>
+      </div>
+    </div>
+
     <!-- WIN / LOSE MODAL OVERLAY -->
     <div class="overlay hidden" id="endOverlay">
       <div class="modal-card">
@@ -86,5 +103,10 @@
   <script src="js/audio.js"></script>
   <script src="js/questions.js"></script>
   <script src="js/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
 </body>
 </html>

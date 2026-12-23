@@ -20,8 +20,14 @@
   const stagePill = document.getElementById('stagePill');
   const progressText = document.getElementById('progressText');
   const muteBtn = document.getElementById('muteBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const pauseOverlay = document.getElementById('pauseOverlay');
+  const resumeBtn = document.getElementById('resumeBtn');
+  const pauseLevelsLink = document.getElementById('pauseLevelsLink');
   const soundOnIcon = document.getElementById('soundOnIcon');
   const soundOffIcon = document.getElementById('soundOffIcon');
+
+  pauseLevelsLink.href = `levels.html?bab=${chapter}`;
 
   const overheatWrap = document.getElementById('overheatWrap');
   const overheatFill = document.getElementById('overheatFill');
@@ -58,6 +64,7 @@
 
   const state = {
     mode: 'countdown', // 'countdown' | 'playing' | 'spawning' | 'ended'
+    paused: false,
     chapter,
     level,
     totalEnemies: cfg.totalEnemies,
@@ -153,6 +160,10 @@
     let idx = 0;
     function revealNext() {
       if (state.mode !== 'playing') return;
+      if (state.paused) {
+        typeTimer = setTimeout(revealNext, 120);
+        return;
+      }
       if (idx < spans.length) {
         const { span, ch } = spans[idx];
         span.classList.add('visible');
@@ -160,12 +171,17 @@
         const delay = ch === ' ' ? 80 : TYPE_CHAR_MS;
         typeTimer = setTimeout(revealNext, delay);
       } else {
-        optionsRevealTimer = setTimeout(() => {
+        const waitOptions = () => {
           if (state.mode !== 'playing') return;
+          if (state.paused) {
+            optionsRevealTimer = setTimeout(waitOptions, 120);
+            return;
+          }
           state.optionsVisible = true;
           answersGrid.classList.remove('options-hidden');
           setButtonsLocked(state.overheatTimer > 0);
-        }, OPTIONS_DELAY_MS);
+        };
+        optionsRevealTimer = setTimeout(waitOptions, OPTIONS_DELAY_MS);
       }
     }
 
@@ -191,6 +207,7 @@
     showCount(remaining, 'Bersiap...', false);
 
     countdownTimer = setInterval(() => {
+      if (state.paused) return;
       remaining -= 1;
       if (remaining > 0) {
         showCount(remaining, 'Bersiap...', false);
@@ -283,6 +300,13 @@
       overheatWrap.classList.add('active');
       questionBox.classList.add('overheated');
       SoundFX.playOverheat();
+
+      // Load a new question right after showing wrong feedback
+      setTimeout(() => {
+        if (state.mode !== 'playing' || !state.enemy) return;
+        state.question = generateQuestion(state.chapter);
+        renderQuestion();
+      }, 450);
     }
   }
 
@@ -410,7 +434,14 @@
     }
   }
 
+  function togglePause() {
+    if (state.mode === 'ended') return;
+    state.paused = !state.paused;
+    pauseOverlay.classList.toggle('hidden', !state.paused);
+  }
+
   function update(dt) {
+    if (state.paused) return;
     state.time += dt;
 
     if (state.overheatTimer > 0) {
@@ -680,8 +711,15 @@
     btn.addEventListener('click', () => handleAnswer(idx));
   });
 
+  pauseBtn.addEventListener('click', togglePause);
+  resumeBtn.addEventListener('click', togglePause);
+
   window.addEventListener('keydown', (e) => {
-    if (state.mode !== 'playing' || !state.optionsVisible) return;
+    if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+      togglePause();
+      return;
+    }
+    if (state.paused || state.mode !== 'playing' || !state.optionsVisible) return;
     if (e.key === '1') handleAnswer(0);
     else if (e.key === '2') handleAnswer(1);
     else if (e.key === '3') handleAnswer(2);
