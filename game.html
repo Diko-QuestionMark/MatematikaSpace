@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Turret Aljabar</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ZONE 1: TOP HUD -->
+    <header class="hud">
+      <div class="hearts" id="heartsContainer" aria-label="Nyawa"></div>
+      <div class="stage-pill" id="stagePill">Bab 1 • 1</div>
+      <div class="hud-right">
+        <div class="progress-text" id="progressText">0 / 6</div>
+        <button class="mute-btn" id="muteBtn" aria-label="Suara" title="Suara">
+          <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- QUESTION BAR (TOP) -->
+    <div class="question-bar">
+      <div class="question-box" id="questionBox"></div>
+    </div>
+
+    <!-- ZONE 2: MIDDLE CANVAS ARENA -->
+    <main class="arena-wrap" id="arenaWrap">
+      <canvas id="gameCanvas"></canvas>
+    </main>
+
+    <!-- ZONE 3: BOTTOM CONTROLS -->
+    <section class="controls">
+      <div class="overheat-wrap" id="overheatWrap">
+        <span class="overheat-label">Overheat...</span>
+        <div class="overheat-track">
+          <div class="overheat-fill" id="overheatFill"></div>
+        </div>
+      </div>
+
+      <div class="answers-grid options-hidden" id="answersGrid">
+        <button class="ans-btn" data-index="0"><span class="ans-text"></span></button>
+        <button class="ans-btn" data-index="1"><span class="ans-text"></span></button>
+        <button class="ans-btn" data-index="2"><span class="ans-text"></span></button>
+        <button class="ans-btn" data-index="3"><span class="ans-text"></span></button>
+      </div>
+    </section>
+
+    <!-- 5-SECOND COUNTDOWN OVERLAY -->
+    <div class="overlay hidden" id="countdownOverlay">
+      <div class="countdown-wrap">
+        <div class="countdown-number" id="countdownNumber">5</div>
+        <div class="countdown-label" id="countdownLabel">Bersiap...</div>
+      </div>
+    </div>
+
+    <!-- WIN / LOSE MODAL OVERLAY -->
+    <div class="overlay hidden" id="endOverlay">
+      <div class="modal-card">
+        <h2 class="end-title" id="endTitle">Selesai!</h2>
+        <p class="end-sub" id="endSub"></p>
+        <div class="modal-actions" id="endActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

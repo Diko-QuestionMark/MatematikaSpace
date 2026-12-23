@@ -1,0 +1,10 @@
+{
+  "name": "Turret Aljabar",
+  "short_name": "Turret Aljabar",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "icons": []
+}
